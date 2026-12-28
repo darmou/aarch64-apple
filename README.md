@@ -7,7 +7,8 @@ Omarchy, so they don't have to be compiled from source every time.
 
 | Package   | Version | Source |
 |-----------|---------|--------|
-| mailspring | 2.0.3-1 | Built from the AUR [`mailspring`](https://aur.archlinux.org/packages/mailspring) PKGBUILD (included here for reference) |
+| mailspring | 2.0.3-1 | Built from the AUR [`mailspring`](https://aur.archlinux.org/packages/mailspring) PKGBUILD (in `pkgbuilds/mailspring/`) |
+| hexen2 | 1.5.9-1 | uHexen2 "Hammer of Thyrion" OpenGL client built locally, repackaged with bundled SDL 1.2 (in `pkgbuilds/hexen2/`). Game data (pak files) not included — put them in `~/.local/share/uhexen2` or set `HEXEN2_BASEDIR` |
 
 ## Usage
 
@@ -22,9 +23,15 @@ Server = https://github.com/darmou/arm64-pacman/releases/download/repo
 Then:
 
 ```bash
-sudo pacman -Sy mailspring
+sudo pacman -Sy mailspring hexen2
 ```
 
 Packages are unsigned — `SigLevel = Optional TrustAll` tells pacman to accept
-them. Install at your own risk; the PKGBUILD is in this repo so you can verify
-what was built.
+them. Install at your own risk; the PKGBUILDs are in this repo so you can
+verify what was built.
+
+## Repo layout
+
+The pacman database and package files live as assets on the `repo` release
+(GitHub's 100 MB git limit rules out storing them in the repo itself). The
+`pkgbuilds/` directory holds the build recipes for provenance.

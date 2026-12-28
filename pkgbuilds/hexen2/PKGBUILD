@@ -1,0 +1,18 @@
+pkgname=hexen2
+pkgver=1.5.9
+pkgrel=1
+pkgdesc="Hammer of Thyrion: Hexen II source port (uHexen2 OpenGL client, aarch64)"
+arch=('aarch64')
+url="http://uhexen2.sourceforge.net/"
+license=('GPL2')
+depends=('bash' 'libmad' 'libogg' 'libvorbis' 'libglvnd')
+source=(glhexen2 libSDL-1.2.so.1.2.79 hexen2.sh hexen2.desktop)
+sha256sums=(SKIP SKIP SKIP SKIP)
+
+package() {
+  install -Dm755 glhexen2 "$pkgdir/usr/lib/hexen2/glhexen2"
+  install -Dm755 libSDL-1.2.so.1.2.79 "$pkgdir/usr/lib/hexen2/lib/libSDL-1.2.so.1.2.79"
+  ln -s libSDL-1.2.so.1.2.79 "$pkgdir/usr/lib/hexen2/lib/libSDL-1.2.so.0"
+  install -Dm755 hexen2.sh "$pkgdir/usr/bin/hexen2"
+  install -Dm644 hexen2.desktop "$pkgdir/usr/share/applications/hexen2.desktop"
+}

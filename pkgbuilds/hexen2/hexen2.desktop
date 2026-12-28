@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Hexen II
+Comment=Hammer of Thyrion source port (uHexen2)
+Exec=hexen2
+Icon=hexen2
+Categories=Game;ActionGame;
+Terminal=false
