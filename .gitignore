@@ -1,1 +1,5 @@
 aarch64/
+pkgbuilds/*/src/
+pkgbuilds/*/pkg/
+pkgbuilds/*/*.pkg.tar.xz
+pkgbuilds/*/*.tar.gz
