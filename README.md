@@ -1,4 +1,4 @@
-# arm64-pacman
+# aarch64-apple
 
 A small personal pacman repo of aarch64 packages I built on Arch Linux ARM /
 Omarchy, so they don't have to be compiled from source every time.
@@ -18,7 +18,7 @@ Add to `/etc/pacman.conf`:
 ```ini
 [arm64-pacman]
 SigLevel = Optional TrustAll
-Server = https://github.com/darmou/arm64-pacman/releases/download/repo
+Server = https://github.com/darmou/aarch64-apple/releases/download/repo
 ```
 
 Then:
