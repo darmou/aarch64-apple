@@ -1,0 +1,29 @@
+# Maintainer: darmou <dmoulder@qtome.com>
+pkgname=tiny-dfr-with-sliders
+pkgver=0.3.10.r3.g82fad56
+pkgrel=1
+pkgdesc="Fork of tiny-dfr (Touch Bar daemon) with macOS-style volume and brightness sliders"
+arch=('aarch64')
+url="https://github.com/darmou/tiny-dfr"
+license=('MIT' 'Apache-2.0')
+# tiny-dfr supplies the base systemd unit, udev rules and SVG assets;
+# this package only adds the fork binary and an override drop-in.
+depends=('tiny-dfr' 'cairo' 'libinput' 'freetype2' 'fontconfig' 'librsvg' 'wireplumber')
+makedepends=('cargo')
+_commit=82fad56556343e569c2f3db76fbb14bac1ebdef6
+source=("$pkgname-$pkgver.tar.gz::https://github.com/darmou/tiny-dfr/archive/$_commit.tar.gz"
+        "20-sliders.conf")
+sha256sums=('1b0c8844b41c741ee5c4ecca48392045c1e5cd000cc68ce7890888dee460902f'
+            '474c2f28ba5685a83c9b39ba1b9d61686e583594a1075bb361e29f5aaa01da32')
+
+build() {
+    cd "tiny-dfr-$_commit"
+    cargo build --release --locked
+}
+
+package() {
+    cd "tiny-dfr-$_commit"
+    install -Dm755 "target/release/tiny-dfr" "$pkgdir/usr/bin/tiny-dfr-fork"
+    install -Dm644 "$srcdir/20-sliders.conf" \
+        "$pkgdir/usr/lib/systemd/system/tiny-dfr.service.d/20-sliders.conf"
+}
