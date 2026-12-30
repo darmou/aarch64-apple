@@ -1,6 +1,6 @@
 # Maintainer: darmou <dmoulder@qtome.com>
 pkgname=tiny-dfr-with-sliders
-pkgver=0.3.10.r4.gce945c3
+pkgver=0.3.10.r5.gcc835fd
 pkgrel=1
 pkgdesc="Fork of tiny-dfr (Touch Bar daemon) with macOS-style volume and brightness sliders"
 arch=('aarch64')
@@ -10,10 +10,10 @@ license=('MIT' 'Apache-2.0')
 # this package only adds the fork binary and an override drop-in.
 depends=('tiny-dfr' 'cairo' 'libinput' 'freetype2' 'fontconfig' 'librsvg' 'wireplumber')
 makedepends=('cargo')
-_commit=ce945c3a76f588459e943f4e7a867e4e00112118
+_commit=cc835fdf22b1879190f52b5ac4af7af2d3bb2c74
 source=("$pkgname-$pkgver.tar.gz::https://github.com/darmou/tiny-dfr/archive/$_commit.tar.gz"
         "20-sliders.conf")
-sha256sums=('dc1dcae5a01cf4eacb4cea2fceec12df419f57549d43fc55af287b804f610937'
+sha256sums=('f66c5b9277ee02978de936fc6962d0bad5a9cb74e3231cf74eefd6c62b4346b7'
             '474c2f28ba5685a83c9b39ba1b9d61686e583594a1075bb361e29f5aaa01da32')
 
 build() {
