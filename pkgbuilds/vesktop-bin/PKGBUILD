@@ -1,0 +1,31 @@
+# Maintainer: darmou <dmoulder@qtome.com>
+pkgname=vesktop-bin
+pkgver=1.7.3
+pkgrel=1
+pkgdesc="Customizable Discord desktop app with Vencord and audio screenshare (upstream aarch64 build)"
+arch=('aarch64')
+url="https://github.com/Vencord/Vesktop"
+license=('GPL-3.0-or-later')
+depends=('alsa-lib' 'gtk3' 'libxss' 'mesa' 'nss')
+optdepends=('libappindicator-gtk3: tray icon support'
+            'xdg-utils: open links')
+provides=('vesktop')
+conflicts=('vesktop')
+source=("vesktop-${pkgver}.aarch64.rpm::https://github.com/Vencord/Vesktop/releases/download/v${pkgver}/vesktop-${pkgver}.aarch64.rpm")
+sha256sums=('1c0d8ac3947bfe033d4f664fb9e342f31b175cc42e2c34eece13d23a339c012c')
+# The rpm is a plain cpio payload; skip the default extract path and pull it apart in package().
+noextract=("vesktop-${pkgver}.aarch64.rpm")
+
+package() {
+    bsdtar -C "$pkgdir" -xf "$srcdir/vesktop-${pkgver}.aarch64.rpm"
+    # Upstream installs under /opt/Vesktop; Arch convention is /usr/lib with a bin symlink.
+    mkdir -p "$pkgdir/usr/lib" "$pkgdir/usr/bin"
+    mv "$pkgdir/opt/Vesktop" "$pkgdir/usr/lib/vesktop"
+    rmdir "$pkgdir/opt"
+    ln -s ../lib/vesktop/vesktop "$pkgdir/usr/bin/vesktop"
+    sed -i 's|^Exec=.*|Exec=vesktop %U|' \
+        "$pkgdir/usr/share/applications/vesktop.desktop"
+    # chrome-sandbox must be root:root 4755 for the Chromium sandbox to work
+    chmod 4755 "$pkgdir/usr/lib/vesktop/chrome-sandbox"
+    chown -R root:root "$pkgdir"
+}
